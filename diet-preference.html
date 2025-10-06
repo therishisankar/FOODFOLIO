@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diet Preference</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Choose Your Diet Preference</h2>
+    <form id="dietPreferenceForm">
+      <label>
+        <input type="radio" name="preference" value="fat-loss" required>
+        Fat Loss
+      </label><br>
+
+      <label>
+        <input type="radio" name="preference" value="muscle-gain" required>
+        Muscle Gain
+      </label><br>
+
+      <label>
+        <input type="radio" name="preference" value="weight-loss" required>
+        Weight Loss
+      </label><br>
+
+      <label>
+        <input type="radio" name="preference" value="weight-gain" required>
+        Weight Gain
+      </label><br>
+
+      <h3>Food Preference</h3>
+      <label>
+        <input type="radio" name="foodPreference" value="vegetarian" required>
+        Vegetarian
+      </label><br>
+
+      <label>
+        <input type="radio" name="foodPreference" value="non-vegetarian" required>
+        Non-Vegetarian
+      </label><br>
+
+      <button type="submit">Submit Preference</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("dietPreferenceForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Prevent form submission
+
+      const dietPreference = document.querySelector('input[name="preference"]:checked').value;
+      const foodPreference = document.querySelector('input[name="foodPreference"]:checked').value;
+
+      // Store preferences in localStorage
+      localStorage.setItem("dietPreference", dietPreference);
+      localStorage.setItem("foodPreference", foodPreference);
+
+      // Redirect to the diet plan page
+      window.location.href = "profile.html";
+    });
+  </script>
+</body>
+</html>

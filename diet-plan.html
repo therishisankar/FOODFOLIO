@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Diet Plan</title>
+  <link rel="stylesheet" href="styless.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      position: relative;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Background image styling */
+    img {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      margin: 20px;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .diet-details {
+      text-align: center;
+    }
+
+    /* Button styling for Logout and Go Back */
+    .btn {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <img src="bg.jpeg" alt="Background Image"> <!-- Background image -->
+
+  <div class="container">
+    <div class="content">
+      <div class="diet-details">
+        <h2>Your 1-Week Cost-Friendly Diet Plan</h2>
+        <div class="diet-plan-box" id="dietPlan"></div>
+        <button onclick="logout()" class="btn">Logout</button>
+        <button onclick="goBack()" class="btn">Go Back</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      localStorage.clear();
+      window.location.href = 'login.html';
+    }
+
+    function goBack() {
+      window.history.back();
+    }
+
+    const dietPlanWeek = {
+      "Day 1": {
+        "vegetarian": [
+          { time: "08:00 AM", food: "Poha with peanuts", calories: 200 },
+          { time: "12:30 PM", food: "Dal rice", calories: 350 },
+          { time: "07:00 PM", food: "Vegetable khichdi", calories: 300 }
+        ],
+        "non-vegetarian": [
+          { time: "08:00 AM", food: "Egg bhurji with chapati", calories: 250 },
+          { time: "12:30 PM", food: "Chicken curry with rice", calories: 450 },
+          { time: "07:00 PM", food: "Fish fry with roti", calories: 400 }
+        ]
+      },
+      "Day 2": {
+        "vegetarian": [
+          { time: "08:00 AM", food: "Upma with vegetables", calories: 250 },
+          { time: "12:30 PM", food: "Rajma with rice", calories: 400 },
+          { time: "07:00 PM", food: "Mixed vegetable curry with roti", calories: 350 }
+        ],
+        "non-vegetarian": [
+          { time: "08:00 AM", food: "Omelet with toast", calories: 300 },
+          { time: "12:30 PM", food: "Mutton biryani", calories: 600 },
+          { time: "07:00 PM", food: "Chicken tikka with salad", calories: 450 }
+        ]
+      },
+      // Add more days as required
+    };
+
+    const dietPreference = localStorage.getItem("dietPreference") || "vegetarian";
+    const foodPreference = localStorage.getItem("foodPreference") || "vegetarian";
+
+    function displayDietPlan(preference) {
+      let output = `<h3>${preference.charAt(0).toUpperCase() + preference.slice(1)} Diet Plan</h3><ul>`;
+      for (const day in dietPlanWeek) {
+        const plan = dietPlanWeek[day][preference];
+        output += `<li><strong>${day}:</strong><ul>`;
+        plan.forEach(meal => {
+          output += `<li>${meal.time}: <strong>${meal.food}</strong> (${meal.calories} calories)</li>`;
+        });
+        output += '</ul></li>';
+      }
+      output += '</ul>';
+      return output;
+    }
+
+    if (dietPreference && foodPreference) {
+      document.getElementById("dietPlan").innerHTML = displayDietPlan(foodPreference);
+    } else {
+      document.getElementById("dietPlan").innerHTML = '<p>Please select your preferences from the previous page.</p>';
+    }
+  </script>
+</body>
+</html>

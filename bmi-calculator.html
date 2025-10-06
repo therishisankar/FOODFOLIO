@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styling */
+        /* Your existing styles */
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>BMI Calculator</h2>
+        <form id="bmiForm" method="POST" action="save_bmi.php">
+            <label for="weight">Weight (kg):</label>
+            <input type="number" id="weight" required min="1" name="weight">
+
+            <label for="height">Height (cm):</label>
+            <input type="number" id="height" required min="1" name="height">
+
+            <button type="submit">Calculate BMI</button>
+        </form>
+        <p id="bmiResult">Your BMI will appear here.</p>
+
+        <div id="bmiGauge">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300px" height="163px" viewBox="0 0 300 163">
+        <text id="bmiValue" x="67" y="120" style="font-size: 30px;font-weight:bold;color:#000;">BMI = --</text>
+        <line id="bmiArrow" x1="140" y1="140" x2="65" y2="140" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"></line>
+      </svg>
+        </div>
+
+        <button id="nextButton" onclick="window.location.href='diet-preference.html'" disabled>Next</button>
+    </div>
+
+    <script>
+        document.getElementById("bmiForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const weight = parseFloat(document.getElementById("weight").value);
+            const height = parseFloat(document.getElementById("height").value) / 100;
+
+            if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+                document.getElementById("bmiResult").textContent = 'Please enter valid weight and height.';
+                return;
+            }
+
+            const bmi = weight / (height * height);
+            const bmiFormatted = bmi.toFixed(2);
+
+            document.getElementById("bmiResult").textContent = `Your BMI is: ${bmiFormatted}`;
+            document.getElementById("bmiValue").textContent = `BMI = ${bmiFormatted}`;
+
+            const rotationDegree = (bmi < 16) ? 0 : (bmi > 40) ? 180 : (bmi - 16) * (180 / 24);
+            document.getElementById("bmiArrow").setAttribute("transform", `rotate(${rotationDegree} 140 140)`);
+
+            document.getElementById("nextButton").disabled = false;
+
+            // Add the BMI value to the form (to send it to the backend)
+            const bmiInput = document.createElement('input');
+            bmiInput.setAttribute('type', 'hidden');
+            bmiInput.setAttribute('name', 'bmi');
+            bmiInput.setAttribute('value', bmiFormatted);
+            document.getElementById("bmiForm").appendChild(bmiInput);
+        });
+    </script>
+</body>
+
+</html>

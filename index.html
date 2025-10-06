@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diet Preference</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Choose Your Diet Preference</h2>
+    <form id="dietPreferenceForm">
+      <label>
+        <input type="radio" name="preference" value="fat-loss" required>
+        Fat Loss
+      </label><br>
+      <label>
+        <input type="radio" name="preference" value="muscle-gain" required>
+        Muscle Gain
+      </label><br>
+      <label>
+        <input type="radio" name="preference" value="weight-loss" required>
+        Weight Loss
+      </label><br>
+      <label>
+        <input type="radio" name="preference" value="weight-gain" required>
+        Weight Gain
+      </label><br>
+
+      <h3>Food Preference</h3>
+      <label>
+        <input type="radio" name="foodPreference" value="vegetarian" required>
+        Vegetarian
+      </label><br>
+      <label>
+        <input type="radio" name="foodPreference" value="non-vegetarian" required>
+        Non-Vegetarian
+      </label><br>
+
+      <button type="submit">Submit Preference</button>
+    </form>
+
+    <div id="results"></div>
+  </div>
+
+  <script>
+    // Handle form submission and fetch diet preferences
+    document.getElementById("dietPreferenceForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Prevent form submission
+      
+      const dietType = document.querySelector('input[name="foodPreference"]:checked').value; // vegetarian or non-vegetarian
+      const goal = document.querySelector('input[name="preference"]:checked').value; // fat loss, muscle gain, weight loss, weight gain
+
+      const apiUrl = 'getFoodRecommendations.php'; // PHP endpoint
+
+      const requestData = {
+        dietType: dietType,
+        goal: goal
+      };
+
+      fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(requestData)
+      })
+      .then(response => response.json())
+      .then(data => {
+        displayFoodRecommendations(data);
+      })
+      .catch(error => {
+        console.error('Error fetching food recommendations:', error);
+      });
+    });
+
+    // Display food recommendations
+    function displayFoodRecommendations(data) {
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = ''; // Clear previous results
+
+      if (data.length === 0) {
+        resultsDiv.innerHTML = '<p>No suitable food found based on your preferences.</p>';
+        return;
+      }
+
+      const ul = document.createElement('ul');
+      data.forEach(food => {
+        const li = document.createElement('li');
+        li.textContent = `${food.food_name} (${food.calories} calories)`;
+        ul.appendChild(li);
+      });
+
+      resultsDiv.appendChild(ul);
+    }
+  </script>
+</body>
+</html>

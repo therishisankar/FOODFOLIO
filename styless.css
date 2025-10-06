@@ -1,0 +1,47 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative; /* Allows positioning of the background image */
+    overflow: hidden; /* Prevents scrollbars from appearing */
+}
+
+.background-image {
+    background-image: url('bg.jpeg');
+    background-size: cover; /* Ensures the image covers the entire screen */
+    background-position: center; /* Centers the background image */
+    position: absolute; /* Positions the image absolutely */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    filter: blur(8px); /* Blurs the background image */
+    opacity: 0.7; /* Reduces the opacity of the background */
+    z-index: -1; /* Places the background behind the content */
+}
+
+.container {
+    display: flex;
+    max-width: 800px; /* Width of the container */
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); /* Enhanced shadow for depth */
+    background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white background for contrast */
+}
+
+.content {
+    display: flex;
+    flex-direction: column; /* Aligns the content vertically */
+    width: 100%;
+}
+
+.diet-details {
+    display: flex;
+    flex-direction: column;
+    align-items
+}
